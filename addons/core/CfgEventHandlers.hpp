@@ -18,7 +18,7 @@ class Extended_PostInit_EventHandlers {
     };
 };
 
-class extended_respawn_eventhandlers
+class Extended_Respawn_EventHandlers
 {
     class CAManBase
     {

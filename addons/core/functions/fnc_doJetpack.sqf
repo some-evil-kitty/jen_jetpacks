@@ -312,6 +312,13 @@ private _airResistanceCoef = -0.1 * diag_deltaTime * _resistance;
 private _airResistance = _vel vectorMultiply _airResistanceCoef;
 _vel = _vel vectorAdd _airResistance;
 
+// Apply safezone for collision w/ objects
+
+private _safetyFactors = [_unit, velocity _unit, GVAR(collisionSafeZone)];
+_safetyFactors params ["_lateralSafetyCoef", "_verticalSafetyCoef"];
+_safetyCoef = [_lateralSafetyCoef, _lateralSafetyCoef, _verticalSafetyCoef];
+
+_vel = _vel vectorMultiply _safetyCoef;
 
 // Set velocity to the final calculated value
 _unit setVelocity _vel;
