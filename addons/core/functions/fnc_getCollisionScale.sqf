@@ -30,7 +30,7 @@ private _verticalEndPoint = (_position vectorAdd [0,0,5]);
 private _firstIntersectVertical = (lineIntersectsSurfaces [_position, _verticalEndPoint, _unit, objNull, 1, 1, "GEOM"])#0;
 private _verticalDistance = _position distance _firstIntersectLateral;
 
- private _lateralFactor = linearConversion [_collisionSafeZone, _collisionSafeZone * 2, _lateralDistance, 0, 1];
- private _verticalFactor = linearConversion [_collisionSafeZone, _collisionSafeZone * 2, _verticalDistance, 0, 1];
+ private _lateralFactor =  linearConversion [_collisionSafeZone, _collisionSafeZone * 2, _lateralDistance, -0.1, 1];
+ private _verticalFactor = linearConversion [_collisionSafeZone, _collisionSafeZone * 2, _verticalDistance, -0.1, 1];
 
 [_lateralFactor, _verticalFactor]
