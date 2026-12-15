@@ -110,6 +110,10 @@ if (isNull _vehicle) exitWith {};
 GVAR(maxFuel) = 250;
 GVAR(maxHeat) = 40;
 
+// Default wall safe zone
+
+GVAR(collisionSafeZone) = 0.4;
+
 
 // add EH to handle player changes 
 
