@@ -318,8 +318,8 @@ _vel = _vel vectorAdd _airResistance;
 private _safetyFactors = [_unit, velocity _unit, GVAR(collisionSafeZone)] call FUNC(getCollisionScale);
 _safetyFactors params ["_lateralSafetyCoef", "_verticalSafetyCoef"];
 if (_lateralSafetyCoef == 0.1) then {
-	_vel set [0, (_oldVelocity#0 * -1) min -0.2];
-	_vel set [1, (_oldVelocity#1 * -1) min -0.2]
+	_vel set [0, (_oldVelocity#0 * -1)];
+	_vel set [1, (_oldVelocity#1 * -1)]
 };
 if (_verticalSafetyCoef == 0.1) then {
 	_vel set [2, -1];
