@@ -1,5 +1,5 @@
 #include "script_component.hpp"
-#include "\a3\ui_f\hpp\definedikcodes.inc"
+#include "\a3\ui_f\hpp\defineDIKCodes.inc"
 // only executed on client
 
 [
@@ -112,7 +112,8 @@ GVAR(maxHeat) = 40;
 
 // Default wall safe zone
 
-GVAR(collisionSafeZone) = 0.4;
+GVAR(collisionSafeZone) = 0.07;
+GVAR(collisionVerticalSafeZoneCoef) = 5;
 
 
 // add EH to handle player changes 

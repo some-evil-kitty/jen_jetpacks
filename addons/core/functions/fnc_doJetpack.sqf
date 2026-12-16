@@ -234,7 +234,8 @@ _unit setVariable [QGVAR(acceleration),_acceleration];
 
 // Define our direction and velocity variables
 private _dir = direction _unit;
-private _vel = velocity _unit;
+private _oldVelocity = velocity _unit;
+private _vel = _oldVelocity;
 
 private _moveUp = false;
 private _moveForward = false;
@@ -314,8 +315,16 @@ _vel = _vel vectorAdd _airResistance;
 
 // Apply safezone for collision w/ objects
 
-private _safetyFactors = [_unit, velocity _unit, GVAR(collisionSafeZone)];
+private _safetyFactors = [_unit, velocity _unit, GVAR(collisionSafeZone)] call FUNC(getCollisionScale);
 _safetyFactors params ["_lateralSafetyCoef", "_verticalSafetyCoef"];
+if (_lateralSafetyCoef == 0.1) then {
+	_vel set [0, (_oldVelocity#0 * -1) min -0.2];
+	_vel set [1, (_oldVelocity#1 * -1) min -0.2]
+};
+if (_verticalSafetyCoef == 0.1) then {
+	_vel set [2, -1];
+	_verticalSafetyCoef = 1;
+};
 _safetyCoef = [_lateralSafetyCoef, _lateralSafetyCoef, _verticalSafetyCoef];
 
 _vel = _vel vectorMultiply _safetyCoef;

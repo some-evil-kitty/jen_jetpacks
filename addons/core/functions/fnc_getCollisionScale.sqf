@@ -16,21 +16,32 @@
  * Public: No
  */
 
+#include "script_component.hpp"
+
  params ["_unit", "_velocity", ["_collisionSafeZone", 0.1]];
 
 private _position = aimPos _unit;
-private _lateralEndPoint = _position vectorAdd [_velocity#0,_velocity#1,0];
+private _lateralEndPoint = _position vectorAdd [_velocity#0 * 10,_velocity#1 * 10,0];
 
-private _firstIntersectLateral = (lineIntersectsSurfaces [_position, _lateralEndPoint, _unit, objNull, 1, 1, "GEOM"])#0;
+private _firstIntersectLateral = (lineIntersectsSurfaces [_position, _lateralEndPoint, _unit, objNull, true, 1, "GEOM"])#0#0;
+
 private _lateralDistance = _position distance _firstIntersectLateral;
+if (isNil "_firstIntersectLateral") then {
+    _lateralDistance = 100;
+};
 
-private _position = _unit selectionPosition "head";
 
-private _verticalEndPoint = (_position vectorAdd [0,0,5]);
-private _firstIntersectVertical = (lineIntersectsSurfaces [_position, _verticalEndPoint, _unit, objNull, 1, 1, "GEOM"])#0;
-private _verticalDistance = _position distance _firstIntersectLateral;
+private _position = _unit modelToWorldWorld (_unit selectionPosition "head");
 
- private _lateralFactor =  linearConversion [_collisionSafeZone, _collisionSafeZone * 2, _lateralDistance, -0.1, 1];
- private _verticalFactor = linearConversion [_collisionSafeZone, _collisionSafeZone * 2, _verticalDistance, -0.1, 1];
+private _verticalEndPoint = (_position vectorAdd [0,0,0.3]);
+private _firstIntersectVertical = (lineIntersectsSurfaces [_position, _verticalEndPoint, _unit, objNull, true, 1, "GEOM"])#0#0;
+private _verticalDistance = _position distance _firstIntersectVertical;
+if (isNil "_firstIntersectVertical") then {
+    _verticalDistance = 100;
+};
+
+
+ private _lateralFactor =  linearConversion [_collisionSafeZone * 10, (_collisionSafeZone), _lateralDistance, 1, 0.1, true];
+ private _verticalFactor = linearConversion [_collisionSafeZone * 10, (_collisionSafeZone * GVAR(collisionVerticalSafeZoneCoef)), _verticalDistance, 1, 0.1, true];
 
 [_lateralFactor, _verticalFactor]

@@ -12,3 +12,4 @@ PREP(decrementMagazineAmmo);
 PREP(cachedCall);
 PREP(eraseCache);
 PREP(doFallControl);
+PREP(getCollisionScale);
