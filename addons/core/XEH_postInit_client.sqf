@@ -106,15 +106,6 @@ if (isNull _vehicle) exitWith {};
 	jen_player setVariable [QGVAR(controls_ascend),false]
  }] call bis_fnc_addScriptedEventhandler;
 
-// Default max fuel, will only be used in weird situations (such as jetpack fuel being iterated before jetpack has been used)
-GVAR(maxFuel) = 250;
-GVAR(maxHeat) = 40;
-
-// Default wall safe zone
-
-GVAR(collisionSafeZone) = 0.07;
-GVAR(collisionVerticalSafeZoneCoef) = 5;
-
 
 // add EH to handle player changes 
 

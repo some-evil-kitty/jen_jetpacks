@@ -134,3 +134,12 @@ ADDON = true;
 
 jen_player = objNull;
 GVAR(fallControlThreshold) = 5;
+
+// Default max fuel, will only be used in weird situations (such as jetpack fuel being iterated before jetpack has been used)
+GVAR(maxFuel) = 250;
+GVAR(maxHeat) = 40;
+
+// Default wall safe zone
+
+GVAR(collisionSafeZone) = 0.07;
+GVAR(collisionVerticalSafeZoneCoef) = 5;
