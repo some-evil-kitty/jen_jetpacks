@@ -1,5 +1,5 @@
 #include "script_component.hpp"
-#include "\a3\ui_f\hpp\definedikcodes.inc"
+#include "\a3\ui_f\hpp\defineDIKCodes.inc"
 // only executed on client
 
 [
@@ -105,10 +105,6 @@ if (isNull _vehicle) exitWith {};
 [missionNamespace,"arsenalOpened", {	
 	jen_player setVariable [QGVAR(controls_ascend),false]
  }] call bis_fnc_addScriptedEventhandler;
-
-// Default max fuel, will only be used in weird situations (such as jetpack fuel being iterated before jetpack has been used)
-GVAR(maxFuel) = 250;
-GVAR(maxHeat) = 40;
 
 
 // add EH to handle player changes 

@@ -11,7 +11,7 @@ class CfgWeapons
         hiddenSelectionsTextures[] = {"a3\structures_f\items\vessels\data\canisterfuel_co.paa"};
         picture = QPATHTOF(tex\fuelcan\preview_co.paa);
         EGVAR(core,fuelCanSize) = 150;
-        class iteminfo : CBA_MiscItem_ItemInfo
+        class ItemInfo : CBA_MiscItem_ItemInfo
         {
             mass = 35;
         };

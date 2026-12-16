@@ -1,6 +1,6 @@
 //todo: convert to jen
 
-class RscBackGround;
+class RscBackground;
 class RscProgress;
 class RscTitles {
 	class GVAR(RscHUD) {
@@ -12,7 +12,7 @@ class RscTitles {
 		duration = 10e10;
 		onLoad = "uiNamespace setVariable ['jen_jetpacks_core_rscHUD', _this select 0]";
 		class controls {
-			class Background: RscBackGround {
+			class Background: RscBackground {
 				idc = 4948;
 				x = "profileNamespace getVariable ['IGUI_jen_jetpacks_grid_X',  (((0.85) - 0.125) * safezoneW + safezoneX)]";
 				y = "profileNamespace getVariable ['IGUI_jen_jetpacks_grid_Y',  (((0.2) + 0.04) * safezoneH + safezoneY)]";
